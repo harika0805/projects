@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Employee Login</title>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">🚀 DevBlog</a>
+        <div style="flex-grow: 1;"></div>
+        <a href="/" class="btn-primary">Back to Blog</a>
+    </nav>
+
+    <div class="container" style="max-width: 400px; margin-top: 4rem;">
+        <div class="form-container">
+            <h1 style="text-align: center; font-size: 1.5rem;">🔐 Internal Access</h1>
+            
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div style="background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+                        {{ messages[0] }}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

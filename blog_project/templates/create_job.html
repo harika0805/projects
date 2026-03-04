@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>{{ 'Edit Job' if job else 'Post a Job' }}</title>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">🚀 DevBlog</a>
+        <div style="flex-grow: 1;"></div>
+        <a href="/careers" class="btn-primary">Back to Careers</a>
+    </nav>
+    
+    <div class="container">
+        <div class="form-container">
+            <h1>{{ '✏️ Edit Job Listing' if job else '📢 Post New Job' }}</h1>
+            <form method="POST">
+                <div class="input-group">
+                    <label for="title">Job Title</label>
+                    <input type="text" id="title" name="title" value="{{ job.title if job else '' }}" placeholder="e.g. Senior Python Developer" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="input-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" value="{{ job.location if job else '' }}" placeholder="e.g. Remote / New York" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="job_type">Job Type</label>
+                        <select id="job_type" name="job_type" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 8px;" required>
+                            <option value="Full-time" {% if job and job.job_type == 'Full-time' %}selected{% endif %}>Full-time</option>
+                            <option value="Part-time" {% if job and job.job_type == 'Part-time' %}selected{% endif %}>Part-time</option>
+                            <option value="Contract" {% if job and job.job_type == 'Contract' %}selected{% endif %}>Contract</option>
+                            <option value="Freelance" {% if job and job.job_type == 'Freelance' %}selected{% endif %}>Freelance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="description">Job Description</label>
+                    <textarea id="description" name="description" rows="10" placeholder="Describe the role and requirements..." required>{{ job.description if job else '' }}</textarea>
+                </div>
+                <button type="submit" class="btn-primary">{{ 'Update Listing' if job else 'Publish Listing' }}</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

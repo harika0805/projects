@@ -1,0 +1,43 @@
+<html>
+    <style>
+        .parent
+        {
+            background-color: blueviolet;
+            border: 2px; solid black;
+            height: 100vh;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            grid-template-rows: repeat(3,200px);
+            column-gap: 10px;
+            row-gap: 10px;
+        }
+        .parent>div
+        {
+            background-color: aquamarine;
+        }
+        #c1{
+                grid-column: start: 2/4;
+            }
+         #c2
+            {
+                grid-row: 4/2;
+            }
+    </style>
+</head>
+<body>
+           
+        <div class="parent">
+            <div class="child1">monday</div>
+            <div class="child2">tuesday</div>
+            <div class="child3">wednesday</div>
+            <div class="child4">thursday</div>
+            <div class="child5">friday</div>
+            <div class="child6">saturday</div>
+            <div class="child7">tuesday</div>
+            <div class="child8">thursday</div>
+            <div class="child9">monday</div>
+
+        </div>
+</body>
+</html>

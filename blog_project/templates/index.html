@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Section</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .btn-share {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #64748b;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-share:hover { background: #f1f5f9; color: #4f46e5; }
+        .admin-badge { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 10px;}
+        .navbar a.active { border-bottom: 2px solid #4f46e5; color: #1e293b; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="/" class="logo">🚀 DevBlog</a>
+            <a href="/" class="active">Blog</a>
+            <a href="/careers">Careers</a>
+        </div>
+
+        <div style="flex-grow: 1; display: flex; justify-content: center;">
+            <form action="/" method="GET" class="search-form">
+                <input type="text" name="search" placeholder="Search blog..." value="{{ request.args.get('search', '') }}">
+            </form>
+        </div>
+
+        <!-- Dashboard always visible now -->
+        <a href="/dashboard" class="btn-primary" style="background-color: #0f172a;">Dashboard</a>
+    </nav>
+
+    <div class="container">
+        {% if posts %}
+            {% for post in posts %}
+            <article class="blog-card">
+                {% if post.image_url %}
+                    <img src="{{ post.image_url }}" class="post-img" alt="Cover">
+                {% endif %}
+                
+                <div class="post-header">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <h2>{{ post.title }}</h2>
+                        <!-- Edit button always visible -->
+                        <a href="/edit/{{ post.id }}" style="font-size: 0.9rem; color: #4f46e5; text-decoration: none;">✏️ Edit</a>
+                    </div>
+                    <div class="post-stats">
+                        <span>📅 {{ post.date_posted.strftime('%Y-%m-%d') }}</span> 
+                    </div>
+                </div>
+                
+                <p class="content">{{ post.content[:500] }}{% if post.content|length > 500 %}...{% endif %}</p>
+
+                <div class="action-bar" style="display: flex; gap: 15px;">
+                    <button type="button" onclick="likeItem('post', {{ post.id }})" class="btn-like">
+                        ❤️ <span id="post-likes-{{ post.id }}">{{ post.likes }}</span>
+                    </button>
+                    
+                    <button type="button" onclick="sharePost('{{ post.title }}', {{ post.id }})" class="btn-share">
+                        🔗 Share
+                    </button>
+                </div>
+
+                <section class="comments-area">
+                    <form action="/comment/{{ post.id }}" method="POST" class="main-comment-form">
+                        <input type="text" name="comment_text" placeholder="Add a comment..." required>
+                        <button type="submit">Send</button>
+                    </form>
+
+                    {% for comment in post.comments %}
+                        {% if not comment.parent_id %}
+                        <div class="comment-item">
+                            <div class="comment-bubble"><p>{{ comment.text }}</p></div>
+                            <div class="comment-actions">
+                                <button onclick="likeItem('comment', {{ comment.id }})">👍 <span id="comment-likes-{{ comment.id }}">{{ comment.likes }}</span></button>
+                                <button onclick="toggleReplyForm({{ comment.id }})">Reply</button>
+                            </div>
+                            <form id="reply-form-{{ comment.id }}" action="/comment/{{ post.id }}" method="POST" class="reply-form" style="display:none;">
+                                <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                                <input type="text" name="comment_text" placeholder="Reply..." required>
+                                <button type="submit">Go</button>
+                            </form>
+                            {% for reply in post.comments %}
+                                {% if reply.parent_id == comment.id %}
+                                    <div class="replies"><div class="reply-item">↳ {{ reply.text }}</div></div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </section>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="no-posts">
+                <p>No posts found.</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

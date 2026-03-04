@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white !important;
+        }
+
+        .container-main {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 25px;
+            border: none;
+        }
+
+        .card-header h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            color: #333;
+        }
+
+        .form-text {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.05em;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+            color: white;
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 20px;
+            animation: slideDown 0.5s ease;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 30px;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            border-color: #48bb78;
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.05) 0%, rgba(56, 161, 105, 0.05) 100%);
+        }
+
+        .file-input-label i {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .file-input-label p {
+            margin: 0;
+            color: #666;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-button a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button a:hover {
+            opacity: 0.8;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container-main {
+                margin: 40px auto;
+            }
+
+            .card-header h4 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-face-smile"></i> SmartAttend
+        </a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-video"></i> Live Scanner</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/register"><i class="fas fa-user-plus"></i> Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="/report"><i class="fas fa-chart-bar"></i> Report</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-main">
+    <div class="card">
+        <div class="card-header">
+            <h4><i class="fas fa-id-card"></i> Register New Student</h4>
+        </div>
+        <div class="card-body">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-warning alert-custom" role="alert">
+                            <i class="fas fa-exclamation-circle"></i> {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/register" method="POST" enctype="multipart/form-data" id="registrationForm">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter student's full name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-barcode"></i> Roll Number (Unique ID)</label>
+                    <input type="text" name="roll_no" class="form-control" placeholder="e.g., F001, CSE-101" required>
+                    <small class="form-text">This must be unique for each student</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-book"></i> Course/Department</label>
+                    <input type="text" name="course" class="form-control" placeholder="e.g., CSE, ECE, Mechanical" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label"><i class="fas fa-image"></i> Photo (For Face Recognition)</label>
+                    <div class="file-input-wrapper">
+                        <label class="file-input-label" for="photoInput">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag & drop</p>
+                            <small style="color: #999;">JPG, PNG, or other image formats</small>
+                        </label>
+                        <input type="file" id="photoInput" name="photo" accept="image/*" required onchange="displayFileName(this)">
+                    </div>
+                    <small class="form-text mt-2 d-block">📸 Tips: Clear, well-lit, front-facing photo works best</small>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check-circle"></i> Register & Generate QR Code
+                </button>
+            </form>
+
+            <div class="back-button">
+                <a href="/"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function displayFileName(input) {
+        if (input.files && input.files[0]) {
+            const fileName = input.files[0].name;
+            // Could add visual feedback here
+        }
+    }
+
+    // Drag and drop support
+    const fileInput = document.getElementById('photoInput');
+    const fileLabel = document.querySelector('.file-input-label');
+
+    fileLabel.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileLabel.style.borderColor = '#48bb78';
+        fileLabel.style.background = 'linear-gradient(135deg, rgba(72, 187, 120, 0.1) 0%, rgba(56, 161, 105, 0.1) 100%)';
+    });
+
+    fileLabel.addEventListener('dragleave', () => {
+        fileLabel.style.borderColor = '#667eea';
+        fileLabel.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%)';
+    });
+
+    fileLabel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileLabel.style.borderColor = '#667eea';
+        fileLabel.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%)';
+        fileInput.files = e.dataTransfer.files;
+    });
+</script>
+</body>
+</html>

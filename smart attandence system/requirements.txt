@@ -1,0 +1,8 @@
+flask
+flask-sqlalchemy
+opencv-python
+face-recognition
+numpy
+qrcode[pil]
+pillow
+pyzbar

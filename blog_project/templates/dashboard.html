@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">🚀 DevBlog</a>
+        <div style="flex-grow: 1;"></div>
+        <!-- Logout button removed -->
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header" style="margin-bottom: 2rem;">
+            <h1>👋 Welcome back, Admin</h1>
+            <p style="color: #64748b;">Manage your blog content and career opportunities.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Posts</h3>
+                <div class="number">{{ post_count }}</div>
+                <a href="/create">Write New Post →</a>
+            </div>
+            <div class="stat-card">
+                <h3>Open Jobs</h3>
+                <div class="number">{{ job_count }}</div>
+                <a href="/careers/create">Post New Job →</a>
+            </div>
+            <div class="stat-card">
+                <h3>Total Comments</h3>
+                <div class="number">{{ comment_count }}</div>
+                <span style="font-size: 0.9rem; color: #64748b;">Community engagement</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2>Recent Posts</h2>
+                <a href="/" style="color: #4f46e5; text-decoration: none;">View All</a>
+            </div>
+            
+            <div class="form-container" style="padding: 1rem;">
+                {% if recent_posts %}
+                    <ul style="list-style: none;">
+                        {% for post in recent_posts %}
+                            <li style="padding: 1rem; border-bottom: 1px solid #e2e8f0; display:flex; justify-content:space-between;">
+                                <span>{{ post.title }}</span>
+                                <a href="/edit/{{ post.id }}">Edit</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p style="color: #94a3b8; padding: 1rem;">No posts yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
